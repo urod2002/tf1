@@ -5,17 +5,20 @@
 ### Задание 1
 
 1. Скачал зависимости с помощью terraform init 
-   img1
+
+   ![img1.png](https://github.com/urod2002/tf1/blob/main/img/img1.png?raw=true)
 
 2. Чувствительную информацию допустимо сохранить в personal.auto.tfvars
 
 3. "result": "PyRHLhs3lEn4CqVe"
 
 4. Первая ошибка говорит о том, что у ресурса помимо типа должно быть и имя. Вторая ошибка говорит о том, что имя ресурса не может начинаться с цифры.
-   img2
+
+   ![img2.png](https://github.com/urod2002/tf1/blob/main/img/img2.png?raw=true)
 
    После повторного terraform apply я получил ещё две ошибки, указывающие на то, что ресурсы, на которые есть ссылки в других ресурсах, не задекларированы в main.tf. Это происходит из-за того, что имена в ссылках и фактические имена ресурсов расходятся.
-   img3
+
+   ![img3.png](https://github.com/urod2002/tf1/blob/main/img/img3.png?raw=true)
 
 5. Исправленный код:
 
@@ -35,15 +38,15 @@
      }
    ```
 
-   img4
-   img5
-   img6
+   ![img4.png](https://github.com/urod2002/tf1/blob/main/img/img4.png?raw=true)
+   ![img5.png](https://github.com/urod2002/tf1/blob/main/img/img5.png?raw=true)
+   ![img6.png](https://github.com/urod2002/tf1/blob/main/img/img6.png?raw=true)
 
 6. Ключ -auto-approve позволяет применить изменения без подтверждения плана выполнения через yes. То есть можно случайно удалить или пересоздать ресурсы, открыть ненужные порты, изменить права доступа или workspace.
    Но этот ключ может быть полезен для автоматизации развёртывания инфраструктуры без участия человека.
 
-   img7
-   img8
+   ![img7.png](https://github.com/urod2002/tf1/blob/main/img/img7.png?raw=true)
+   ![img8.png](https://github.com/urod2002/tf1/blob/main/img/img8.png?raw=true)
 
 7. Ресурсы удалены с помощью terraform destroy. Содержимое terraform.tfstate:
 
